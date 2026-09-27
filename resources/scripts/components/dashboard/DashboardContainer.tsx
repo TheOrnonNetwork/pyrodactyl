@@ -1,4 +1,4 @@
-import { Bars, ChevronDown, House, LayoutCellsLarge, SlidersVertical } from '@gravity-ui/icons';
+import { ArrowUpArrowDown, Bars, ChevronDown, House, LayoutCellsLarge, SlidersVertical } from '@gravity-ui/icons';
 import { useStoreState } from 'easy-peasy';
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -50,6 +50,17 @@ const DashboardContainer = () => {
         `${uuid}:dashboard_display_option`,
         'list',
     );
+
+    const [serverSortMode, setServerSortMode] = usePersistedState<'name' | '-name' | 'id'>(
+        `${uuid}:server_sort_mode`,
+        'name',
+    );
+
+    const getSortLabel = () => {
+        if (serverSortMode === '-name') return 'Name (Z-A)';
+        if (serverSortMode === 'id') return 'Creation Order';
+        return 'Name (A-Z)';
+    };
     const getApiType = (): string | undefined => {
         if (serverViewMode === 'owner') return 'owner';
         if (serverViewMode === 'admin-all') return 'admin-all';
@@ -58,8 +69,8 @@ const DashboardContainer = () => {
     };
 
     const { data: servers, error } = useSWR<PaginatedResult<Server>>(
-        ['/api/client/servers', serverViewMode, page],
-        () => getServers({ page, type: getApiType() }),
+        ['/api/client/servers', serverViewMode, serverSortMode, page],
+        () => getServers({ page, type: getApiType(), sort: serverSortMode }),
         { revalidateOnFocus: false },
     );
 
@@ -135,6 +146,39 @@ const DashboardContainer = () => {
                                                 className={serverViewMode === 'all' ? 'bg-accent/20' : ''}
                                             >
                                                 All Servers
+                                            </DropdownMenuItem>
+                                        </DropdownMenuContent>
+                                    </DropdownMenu>
+
+                                    <DropdownMenu>
+                                        <DropdownMenuTrigger asChild>
+                                            <button
+                                                aria-label='Sort servers'
+                                                className='inline-flex h-9 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#ffffff11] px-3 py-1.5 text-sm font-medium text-[#ffffff88] transition-all hover:bg-[#ffffff23] hover:text-[#ffffff] focus-visible:outline-hidden'
+                                            >
+                                                <ArrowUpArrowDown width={18} height={18} color='white' />
+                                                <div className='hidden sm:block'>{getSortLabel()}</div>
+                                                <ChevronDown width={13} height={13} color='white' />
+                                            </button>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent className='flex flex-col gap-1 z-99999' sideOffset={8}>
+                                            <DropdownMenuItem
+                                                onSelect={() => setServerSortMode('name')}
+                                                className={serverSortMode === 'name' ? 'bg-accent/20' : ''}
+                                            >
+                                                Name (A-Z)
+                                            </DropdownMenuItem>
+                                            <DropdownMenuItem
+                                                onSelect={() => setServerSortMode('-name')}
+                                                className={serverSortMode === '-name' ? 'bg-accent/20' : ''}
+                                            >
+                                                Name (Z-A)
+                                            </DropdownMenuItem>
+                                            <DropdownMenuItem
+                                                onSelect={() => setServerSortMode('id')}
+                                                className={serverSortMode === 'id' ? 'bg-accent/20' : ''}
+                                            >
+                                                Creation Order
                                             </DropdownMenuItem>
                                         </DropdownMenuContent>
                                     </DropdownMenu>
