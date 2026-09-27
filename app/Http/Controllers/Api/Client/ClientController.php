@@ -39,7 +39,8 @@ class ClientController extends ClientApiController
             'external_id',
             'daemonType',
             AllowedFilter::custom('*', new MultiFieldServerFilter()),
-        ]);
+        ])->allowedSorts(['name', 'id', 'uuid'])
+            ->defaultSort('name');
 
         $type = $request->input('type');
         // Either return all the servers the user has access to because they are an admin `?type=admin` or
