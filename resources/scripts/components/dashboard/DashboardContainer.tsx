@@ -55,7 +55,10 @@ const DashboardContainer = () => {
     const [dashboardMode, setDashboardMode] = usePersistedState<DashboardMode>(`${uuid}:dashboard_mode`, 'list');
 
     const [searchQuery, setSearchQuery] = useState('');
-    const [sortValue, setSortValue] = useState('');
+    // Ornon: remember the chosen sort per user (was a session-only useState upstream).
+    // '' keeps upstream's default order, which is also what enables the custom drag order.
+    const [persistedSort, setSortValue] = usePersistedState<string>(`${uuid}:dashboard_sort`, '');
+    const sortValue = typeof persistedSort === 'string' ? persistedSort : '';
     const [filterField, setFilterField] = useState<FilterCategory | undefined>(undefined);
     const [filterValue, setFilterValue] = useState<number | undefined>(undefined);
     const [groupFilterId, setGroupFilterId] = useState<number | undefined>(undefined);
