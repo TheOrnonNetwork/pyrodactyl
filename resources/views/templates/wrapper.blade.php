@@ -36,7 +36,7 @@
             <link rel="shortcut icon" href="/favicons/favicon.ico" />
             <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
             @endif
-            <meta name="apple-mobile-web-app-title" content="Hydrodactyl" />
+            <meta name="apple-mobile-web-app-title" content="Ornon" />
             <link rel="manifest" href="/favicons/site.webmanifest" />
 
             <meta name="theme-color" content="#000000">

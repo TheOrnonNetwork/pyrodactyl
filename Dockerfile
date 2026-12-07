@@ -80,9 +80,11 @@ RUN if [ "$DEV" = "true" ]; then \
     exit 0
 
 # Env, directories, permissions
+# Ornon: only bootstrap/ and storage/ need to be writable by nginx; scoping the
+# chown avoids an overlayfs copy-up of all of vendor/ (multi-minute on spinning disks).
 RUN mkdir -p bootstrap/cache storage/logs storage/framework/sessions storage/framework/views storage/framework/cache; \
     rm -rf bootstrap/cache/*.php; \
-    chown -R nginx:nginx .; \
+    chown -R nginx:nginx bootstrap storage; \
     chmod -R 777 bootstrap storage; \
     cp .env.example .env || true;
 
