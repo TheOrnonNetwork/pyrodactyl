@@ -3,7 +3,9 @@ import { useTranslation } from '@/i18n/I18nProvider';
 // million-ignore
 const Logo = ({ className, uniqueId }: { className?: string; uniqueId?: string } = {}) => {
     const { t } = useTranslation();
-    const customLogo = (window as Record<string, unknown>).SiteConfiguration?.logo as string | undefined;
+    // Ornon: fall back to the shipped Ornon logo when no custom logo is set.
+    const customLogo =
+        ((window as Record<string, unknown>).SiteConfiguration?.logo as string | undefined) || '/ornon-logo.svg';
 
     if (customLogo) {
         return (
