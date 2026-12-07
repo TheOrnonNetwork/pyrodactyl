@@ -15,6 +15,7 @@
         "switch_light": "Switch to light mode",
         "switch_dark": "Switch to dark mode",
         "palettes": {
+            "ornon": "Ornon",
             "neutral": "Neutral",
             "obsidian": "Obsidian",
             "dracula": "Dracula",
@@ -32,7 +33,9 @@
             "green": "Green",
             "violet": "Violet",
             "orange": "Orange",
-            "rose": "Rose"
+            "rose": "Rose",
+            "ornon_green": "Ornon green",
+            "ornon_teal": "Ornon teal"
         },
         "brand_current": "Current brand color {{color}}",
         "brand_unavailable": "Brand color is unavailable because neither the saved color nor the server default is a valid hex color.",

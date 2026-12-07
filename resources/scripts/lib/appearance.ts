@@ -7,9 +7,12 @@ export const appearanceAccents = {
     violet: 'Violet',
     orange: 'Orange',
     rose: 'Rose',
+    ornon_green: 'Ornon green',
+    ornon_teal: 'Ornon teal',
 } as const;
 
 export const appearancePalettes = {
+    ornon: 'Ornon',
     neutral: 'Neutral',
     obsidian: 'Obsidian',
     dracula: 'Dracula',
@@ -45,7 +48,7 @@ export function parseAppearance(value: string | null): Appearance {
         palette:
             typeof saved?.palette === 'string' && Object.hasOwn(appearancePalettes, saved.palette)
                 ? saved.palette
-                : 'neutral',
+                : 'ornon',
     };
 }
 

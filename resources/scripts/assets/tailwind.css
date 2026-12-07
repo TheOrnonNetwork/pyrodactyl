@@ -118,6 +118,15 @@
 .appearance-preview[data-accent="rose"] {
     --panel-accent: #ff99b0;
 }
+/* Ornon: brand green and teal from the logo. */
+:root[data-accent="ornon_green"],
+.appearance-preview[data-accent="ornon_green"] {
+    --panel-accent: #528a38;
+}
+:root[data-accent="ornon_teal"],
+.appearance-preview[data-accent="ornon_teal"] {
+    --panel-accent: #1f6275;
+}
 
 :root[data-theme="light"] {
     color-scheme: light;

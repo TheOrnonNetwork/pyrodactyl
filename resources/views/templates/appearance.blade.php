@@ -5,8 +5,8 @@
         const mode = saved?.mode === 'light' || saved?.mode === 'system' ? saved.mode : 'dark';
         const root = document.documentElement;
         root.dataset.theme = mode === 'system' ? (window.matchMedia?.('(prefers-color-scheme: dark)').matches === false ? 'light' : 'dark') : mode;
-        root.dataset.accent = ['panel', 'blue', 'green', 'violet', 'orange', 'rose'].includes(saved?.accent) ? saved.accent : 'panel';
-        root.dataset.palette = ['neutral', 'obsidian', 'dracula', 'nord', 'red', 'blue', 'yellow', 'green', 'violet', 'mocha'].includes(saved?.palette) ? saved.palette : 'neutral';
+        root.dataset.accent = ['panel', 'blue', 'green', 'violet', 'orange', 'rose', 'ornon_green', 'ornon_teal'].includes(saved?.accent) ? saved.accent : 'panel';
+        root.dataset.palette = ['ornon', 'neutral', 'obsidian', 'dracula', 'nord', 'red', 'blue', 'yellow', 'green', 'violet', 'mocha'].includes(saved?.palette) ? saved.palette : 'ornon';
         root.style.colorScheme = root.dataset.theme;
     })();
 </script>

@@ -15,6 +15,7 @@
         "switch_light": "Mudar para o modo claro",
         "switch_dark": "Mudar para o modo escuro",
         "palettes": {
+            "ornon": "Ornon",
             "neutral": "Neutra",
             "obsidian": "Obsidian",
             "dracula": "Dracula",
@@ -32,7 +33,9 @@
             "green": "Verde",
             "violet": "Violeta",
             "orange": "Laranja",
-            "rose": "Rosa"
+            "rose": "Rosa",
+            "ornon_green": "Ornon green",
+            "ornon_teal": "Ornon teal"
         },
         "brand_current": "Cor atual da marca {{color}}",
         "brand_unavailable": "A cor da marca está indisponível porque nem a cor salva nem o padrão do servidor são cores hexadecimais válidas.",

@@ -181,6 +181,27 @@
     --palette-muted: #4c566a;
 }
 
+/* Ornon: brand palette (black #141315 / cream #f4f2ea from ornon.net), the panel default. */
+:root[data-theme="dark"][data-palette="ornon"],
+.appearance-preview[data-theme="dark"][data-palette="ornon"] {
+    --palette-canvas: #0e0d0f;
+    --palette-background: #141315;
+    --palette-raised: #1e1c1f;
+    --palette-lowered: #0a090b;
+    --palette-foreground: #f4f2ea;
+    --palette-muted: #c4c1b6;
+}
+
+:root[data-theme="light"][data-palette="ornon"],
+.appearance-preview[data-theme="light"][data-palette="ornon"] {
+    --palette-canvas: #ebe8de;
+    --palette-background: #f4f2ea;
+    --palette-raised: #fbfaf6;
+    --palette-lowered: #e2ded1;
+    --palette-foreground: #141315;
+    --palette-muted: #57534a;
+}
+
 :root[data-theme="dark"][data-palette="nord"] {
     --color-red-400: #ff8a8a;
 }
@@ -188,9 +209,11 @@
 :root[data-theme][data-palette="obsidian"],
 :root[data-theme][data-palette="dracula"],
 :root[data-theme][data-palette="nord"],
+:root[data-theme][data-palette="ornon"],
 .appearance-preview[data-theme][data-palette="obsidian"],
 .appearance-preview[data-theme][data-palette="dracula"],
-.appearance-preview[data-theme][data-palette="nord"] {
+.appearance-preview[data-theme][data-palette="nord"],
+.appearance-preview[data-theme][data-palette="ornon"] {
     --color-canvas: var(--palette-canvas);
     --color-bg: var(--palette-background);
     --color-bg-raised: var(--palette-raised);
@@ -219,9 +242,11 @@
 :root[data-theme="light"][data-palette="obsidian"],
 :root[data-theme="light"][data-palette="dracula"],
 :root[data-theme="light"][data-palette="nord"],
+:root[data-theme="light"][data-palette="ornon"],
 .appearance-preview[data-theme="light"][data-palette="obsidian"],
 .appearance-preview[data-theme="light"][data-palette="dracula"],
-.appearance-preview[data-theme="light"][data-palette="nord"] {
+.appearance-preview[data-theme="light"][data-palette="nord"],
+.appearance-preview[data-theme="light"][data-palette="ornon"] {
     --panel-ink-rgb: 29, 29, 31;
     --color-mocha-50: color-mix(in srgb, var(--palette-foreground) 72%, var(--palette-background));
     --color-mocha-100: color-mix(in srgb, var(--palette-foreground) 36%, var(--palette-background));
@@ -236,9 +261,11 @@
 :root[data-theme="dark"][data-palette="obsidian"],
 :root[data-theme="dark"][data-palette="dracula"],
 :root[data-theme="dark"][data-palette="nord"],
+:root[data-theme="dark"][data-palette="ornon"],
 .appearance-preview[data-theme="dark"][data-palette="obsidian"],
 .appearance-preview[data-theme="dark"][data-palette="dracula"],
-.appearance-preview[data-theme="dark"][data-palette="nord"] {
+.appearance-preview[data-theme="dark"][data-palette="nord"],
+.appearance-preview[data-theme="dark"][data-palette="ornon"] {
     --panel-ink-rgb: 242, 240, 250;
     --color-mocha-50: color-mix(in srgb, var(--palette-foreground) 48%, var(--palette-background));
     --color-mocha-100: color-mix(in srgb, var(--palette-foreground) 36%, var(--palette-background));

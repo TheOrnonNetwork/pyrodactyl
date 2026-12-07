@@ -15,6 +15,7 @@
         "switch_light": "Canvia al mode clar",
         "switch_dark": "Canvia al mode fosc",
         "palettes": {
+            "ornon": "Ornon",
             "neutral": "Neutre",
             "obsidian": "Obsidiana",
             "dracula": "Dracula",
@@ -32,7 +33,9 @@
             "green": "Verd",
             "violet": "Violeta",
             "orange": "Taronja",
-            "rose": "Rosa"
+            "rose": "Rosa",
+            "ornon_green": "Ornon green",
+            "ornon_teal": "Ornon teal"
         },
         "brand_current": "Color de marca actual {{color}}",
         "brand_unavailable": "El color de marca no està disponible perquè ni el color desat ni el predeterminat del servidor són colors hexadecimals vàlids.",
